@@ -1,0 +1,57 @@
+Hotel Room Booking System 
+Project: Hotel Room Booking System 
+Prepared by: Appana V V Sri Akshaya
+Project Overview
+The Hotel Room Booking System is a Spring Boot–based backend application designed to manage the end-to-end process of hotel room reservations for guests and hotel staff.
+It focuses on room availability management, booking operations, pricing control, and secure user authentication.
+The system allows guests to search for rooms, make reservations, and manage their bookings, while enabling hotel staff to update inventory, adjust pricing, and monitor reservations. Secure access is ensured through JWT-based authentication and role-based authorization.
+Features & Functionalities
+•	User Registration & Login (JWT-based): Allows users to securely sign up and log in using JWT tokens for stateless authentication.
+•	Profile management (contact details, preferences): users can update personal details like name, phone, and preferences through API endpoints.
+•	Room catalog: Displays available room types with amenities and descriptions for easy selection, and allows hotel staff or admin to add, update, or view all room details.
+•	Availability search: Enables users to check room availability by dates, guest count, and filters like price or amenities.
+•	Booking workflow (select → reserve → pay → confirmation): Guides users through selecting a room, reserving it, making payment, and receiving confirmation.
+•	Modify/Cancel bookings as per policy: Users can change or cancel reservations based on policy, with automated refund calculations.
+•	Staff check-in/check-out and room assignment: Staff can manage guest arrivals and departures and assign rooms efficiently
+•	Email notifications for booking events: Sends automated emails for booking confirmations, cancellations, and updates.
+•	Promotions/discount codes: Validates promo codes and applies discounts during booking calculation.
+
+
+Technology Stack
+•	Backend: Spring Boot (REST), Spring Security, JWT, Spring Data JPA.
+•	Database: MySQL 
+•	Build/Run: Maven
+•	Testing: JUnit
+User Roles
+•	Guest: Can search rooms, make bookings, complete payments, and manage their reservations.
+•	Staff: Handles room inventory, pricing, and bookings, and performs guest check-in/check-out.
+•	Admin: Manages users and roles, oversees room inventory and pricing, monitors bookings, generates reports, and controls promotions and discounts.
+
+Project Flow
+1. User Logs In
+•	Guest, Staff, or Admin sends username and password.
+•	Spring Security authenticates the credentials.
+•	If valid, the backend generates a JWT token.
+•	The frontend sends this token with every request.
+•	Flow:
+Login → JWT → Authorized Access
+________________________________________
+2. Role is Checked on Every API
+•	The JWT contains the user’s role.
+•	Spring Security decides: 
+•	Who can manage rooms and pricing
+•	Who can view and update bookings
+•	Who can perform check-in/check-out
+•	Who can access admin settings and reports
+________________________________________
+3. Guest Journey
+•	Search rooms → View details → Add to booking → Checkout and pay → Receive confirmation → Manage or cancel reservations.
+________________________________________
+4. Staff Journey
+•	Update room types and rates → Monitor bookings → Assign rooms → Perform guest check-in and check-out.
+________________________________________
+5. Admin Journey
+•	Manage users and roles → Configure system settings → Monitor bookings → Review reports and analytics.
+
+
+
